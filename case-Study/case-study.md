@@ -3,7 +3,9 @@
 A concept luxury real estate site that feels editorial and cinematic without giving up performance, accessibility or honesty about what is real.
 
 ## Role & tools
-**Role:** Design and front-end development, solo, at Xperience. [Add: timeline]
+**Role:** Design and front-end development, solo, at Xperience.
+**Timeline:** About two weeks, from the first baseline commit on 14 October 2026 to the shortlist, sorting and sharing update on 26 October 2026.
+**Live site:** [real-estate-lac-eight.vercel.app](https://real-estate-lac-eight.vercel.app/)
 **Stack:** Plain HTML, CSS and JavaScript, with no framework, build step or backend. Node's built-in test runner covers the logic. Photos come from Unsplash and film from Mixkit.
 
 ## The problem
@@ -17,6 +19,13 @@ Each decision below started from a constraint.
 - **Motion is always optional.** Every autoplaying element (hero, slideshow, scroll film) has a pause button. With *reduce motion* on, nothing autoplays and the scroll animations are skipped.
 - **Honesty over polish.** The brand is fictional, and the site says so. The viewing form sends nothing and tells you that. The mortgage calculator carries a "not a loan offer" disclaimer. Film captions name the listing they show, so footage is never passed off as another home.
 - **Sold homes are hidden by default.** A tick-box brings them back, so stale inventory doesn't clutter search results.
+- **A review pass before the second release.** A dedicated code-review commit covered four areas. For honesty, the viewing form says it is a demo, and the page carries a data disclaimer and media credits. For compliance, the calculator carries a "not a loan offer" disclaimer and the footer has an Equal Housing Opportunity statement. For accessibility, hero, slideshow and film got pause controls (WCAG 2.2.2), and cards use a real button instead of `role="button"` wrapped around the save button. For performance, photos got 800px variants and the rAF loop stops when the section is off screen.
+
+## Visual design
+- **A dark, quiet ground.** Near-black ink (`#0f0f0e`) with warm cream text (`#f4efe6`), so photography and film are the brightest things on the page.
+- **One accent.** Gold (`#c3a46b`, lighter `#dcc293` for emphasis) is used sparingly for prices, italics and highlights, so it reads as a signal rather than decoration.
+- **Editorial type pairing.** Cormorant Garamond for headlines and prices, set tight with italic gold emphasis, over Inter at a light weight for body copy. The serif gives the gallery feel, and the sans keeps listing facts legible.
+- **Layout.** Full-bleed film and photography with generous space, so each listing is presented alone rather than packed into a marketplace grid.
 
 [Add: any sketches, wireframes or early directions that changed]
 
@@ -38,19 +47,18 @@ Each decision below started from a constraint.
 ## Outcome & reflection
 It works as a proof that a visually ambitious site can be lean: no dependencies, about 11 MB of film in total, and a documented accessibility baseline. The commit history shows a review pass that tightened honesty, compliance, accessibility and performance, and I'd keep that review habit on future projects.
 
-What I'd do next: add real data and a backend to the form, test with assistive technology and real users, and measure performance rather than assert it. [Add: Lighthouse or Core Web Vitals numbers] [Add: assistive-tech and usability test results] [Add: live site link]
+What I'd do next: add real data and a backend to the form, test with assistive technology and real users, and measure performance rather than assert it. [Add: Lighthouse or Core Web Vitals numbers] [Add: assistive-tech and usability test results]
 
 ---
 
 ## Gaps to fill
-- `[Add: timeline]`
+Filled from the repo and live site: timeline, live link, visual-design story, and the scope of the compliance review.
+
+Still needs you (these are facts only you or a test run can supply):
 - `[Add: any research or competitor review behind this framing]`
 - `[Add: any sketches, wireframes or early directions that changed]`
-- `[Add: Lighthouse or Core Web Vitals numbers]`
-- `[Add: assistive-tech and usability test results]`
-- `[Add: live site link]`
+- `[Add: Lighthouse or Core Web Vitals numbers]`: run Lighthouse on the live site, mobile and desktop.
+- `[Add: assistive-tech and usability test results]`: only add this if the testing was done.
 - Screenshots: hero desktop vs. phone, filtered grid and detail, slideshow, scroll film in two states.
-- Visual-design story: type, palette and layout decisions, which need `index.html` and `css/style.css`.
-- The fair-housing and compliance review mentioned in the commit history. I could not confirm what it covered, so I left it out of the draft.
 
-## Done: case study draft, 6 gaps to fill
+## Done: case study draft, 5 gaps to fill
