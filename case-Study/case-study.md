@@ -47,18 +47,33 @@ Each decision below started from a constraint.
 ## Outcome & reflection
 It works as a proof that a visually ambitious site can be lean: no dependencies, about 11 MB of film in total, and a documented accessibility baseline. The commit history shows a review pass that tightened honesty, compliance, accessibility and performance, and I'd keep that review habit on future projects.
 
-What I'd do next: add real data and a backend to the form, test with assistive technology and real users, and measure performance rather than assert it. [Add: Lighthouse or Core Web Vitals numbers] [Add: assistive-tech and usability test results]
+What I'd do next: add real data and a backend to the form, test with assistive technology and real users, and measure performance rather than assert it. [Add: assistive-tech and usability test results]
+
+## Measured results
+Lighthouse 13.8.0, run against the live site in headless Chrome in December 2026. These are lab scores from a single run on one machine, not field data from real visitors.
+
+| | Mobile | Desktop |
+|---|---|---|
+| Performance | 96 | 97 |
+| Accessibility | 100 | 100 |
+| Best Practices | 100 | 100 |
+| SEO | 100 | 100 |
+| Largest contentful paint | 2.1 s | 0.8 s |
+| Total blocking time | 10 ms | 0 ms |
+| Cumulative layout shift | 0 | 0.018 |
+| Page weight | 1.0 MB | 3.5 MB |
+
+Phones transfer about a third of the desktop weight because they get a still photo instead of the hero film. The first run scored Accessibility 95 on both: a footer heading skipped a level, and the credit link was set apart from its text only by color. I fixed both and re-ran to get the numbers above.
 
 ---
 
 ## Gaps to fill
-Filled from the repo and live site: timeline, live link, visual-design story, and the scope of the compliance review.
+Filled from the repo and live site: timeline, live link, visual-design story, the scope of the compliance review, and Lighthouse results.
 
 Still needs you (these are facts only you or a test run can supply):
 - `[Add: any research or competitor review behind this framing]`
 - `[Add: any sketches, wireframes or early directions that changed]`
-- `[Add: Lighthouse or Core Web Vitals numbers]`: run Lighthouse on the live site, mobile and desktop.
 - `[Add: assistive-tech and usability test results]`: only add this if the testing was done.
 - Screenshots: hero desktop vs. phone, filtered grid and detail, slideshow, scroll film in two states.
 
-## Done: case study draft, 5 gaps to fill
+## Done: case study draft, 4 gaps to fill
