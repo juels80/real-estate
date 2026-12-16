@@ -3,7 +3,7 @@
 A concept luxury real estate site that feels editorial and cinematic without giving up performance, accessibility or honesty about what is real.
 
 ## Role & tools
-**Role:** Design and front-end development, solo, at Xperience.
+**Role:** Design and front-end development, solo, at Xstudio.
 **Timeline:** About two weeks, from the first baseline commit on 14 October 2026 to the shortlist, sorting and sharing update on 26 October 2026.
 **Live site:** [real-estate-lac-eight.vercel.app](https://real-estate-lac-eight.vercel.app/)
 **Stack:** Plain HTML, CSS and JavaScript, with no framework, build step or backend. Node's built-in test runner covers the logic. Photos come from Unsplash and film from Mixkit.

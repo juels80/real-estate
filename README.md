@@ -1,6 +1,6 @@
 # Meridian Estates
 
-A concept website for a fictional luxury real estate brand, designed and built by [Xperience](https://www.xperiencestudio.org) as a portfolio piece. It shows how a listings site can feel editorial and cinematic while staying fast, accessible and honest about what it is.
+A concept website for a fictional luxury real estate brand, designed and built by [Xstudio](https://www.xperiencestudio.org) as a portfolio piece. It shows how a listings site can feel editorial and cinematic while staying fast, accessible and honest about what it is.
 
 Meridian Estates is not a real company. Every listing, price and figure on the site is made up.
 
@@ -55,4 +55,4 @@ assets/videos/      Six clips, each 12 seconds or less, about 11 MB in total
 
 ## Credits
 
-Photography from [Unsplash](https://unsplash.com) and film from [Mixkit](https://mixkit.co), both used under their free licenses. Design and development by [Xperience](https://www.xperiencestudio.org).
+Photography from [Unsplash](https://unsplash.com) and film from [Mixkit](https://mixkit.co), both used under their free licenses. Design and development by [Xstudio](https://www.xperiencestudio.org).
