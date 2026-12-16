@@ -236,7 +236,7 @@ modal.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); e
 // Viewing requests are posted to a form service (Formspree-style JSON endpoint).
 // Set FORM_ENDPOINT to your endpoint URL; until then requests open the visitor's email app instead.
 const FORM_ENDPOINT = "https://formspree.io/f/xbglnewz";
-const CONTACT_EMAIL = "hello@meridian.example";
+const CONTACT_EMAIL = "chris_wright21@outlook.com";
 $("#tourForm").addEventListener("submit", async e => {
   e.preventDefault();
   const form = e.target, data = Object.fromEntries(new FormData(form));
