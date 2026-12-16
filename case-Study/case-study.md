@@ -1,6 +1,6 @@
 # Meridian Estates: a cinematic listings site that stays fast, accessible and honest
 
-A concept luxury real estate site that feels editorial and cinematic without giving up performance, accessibility or honesty about what is real.
+A luxury real estate site that feels editorial and cinematic without giving up performance, accessibility or honesty about what is real.
 
 ## Role & tools
 **Role:** Design and front-end development, solo, at Xstudio.
@@ -17,9 +17,9 @@ Each decision below started from a constraint.
 - **Phones get a still, not the video.** The hero film plays only on large screens. At 720px and below, or when the browser reports data-saver, visitors get a photo and the video is never downloaded. The reason: cinematic should not cost a mobile user their data plan.
 - **Every clip is trimmed and given a poster frame.** The six clips run 12 seconds or less and total about 11 MB. Stills mean nothing renders as a black box before playback.
 - **Motion is always optional.** Every autoplaying element (hero, slideshow, scroll film) has a pause button. With *reduce motion* on, nothing autoplays and the scroll animations are skipped.
-- **Honesty over polish.** The brand is fictional, and the site says so. The viewing form sends nothing and tells you that. The mortgage calculator carries a "not a loan offer" disclaimer. Film captions name the listing they show, so footage is never passed off as another home.
+- **Honesty over polish.** The brand is fictional, and the site says so. The viewing form sends real requests, with a spam honeypot and a clear error message if sending fails. The mortgage calculator carries a "not a loan offer" disclaimer. Film captions name the listing they show, so footage is never passed off as another home.
 - **Sold homes are hidden by default.** A tick-box brings them back, so stale inventory doesn't clutter search results.
-- **A review pass before the second release.** A dedicated code-review commit covered four areas. For honesty, the viewing form says it is a demo, and the page carries a data disclaimer and media credits. For compliance, the calculator carries a "not a loan offer" disclaimer and the footer has an Equal Housing Opportunity statement. For accessibility, hero, slideshow and film got pause controls (WCAG 2.2.2), and cards use a real button instead of `role="button"` wrapped around the save button. For performance, photos got 800px variants and the rAF loop stops when the section is off screen.
+- **A review pass before the second release.** A dedicated code-review commit covered four areas. For honesty, the footer discloses the data is illustrative, and the page carries a data disclaimer and media credits. For compliance, the calculator carries a "not a loan offer" disclaimer and the footer has an Equal Housing Opportunity statement. For accessibility, hero, slideshow and film got pause controls (WCAG 2.2.2), and cards use a real button instead of `role="button"` wrapped around the save button. For performance, photos got 800px variants and the rAF loop stops when the section is off screen.
 
 ## Visual design
 - **A dark, quiet ground.** Near-black ink (`#0f0f0e`) with warm cream text (`#f4efe6`), so photography and film are the brightest things on the page.

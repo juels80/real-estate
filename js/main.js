@@ -233,8 +233,30 @@ $("#similarList").addEventListener("click", e => {
 });
 modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
 modal.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); else trapFocus(modal, e); });
-// This is a concept site: the form never sends anything, and says so
-$("#tourForm").addEventListener("submit", e => { e.preventDefault(); e.target.reset(); closeModal(); toast("Demo only: nothing was sent. In a live build this would reach an advisor."); });
+// Viewing requests are posted to a form service (Formspree-style JSON endpoint).
+// Set FORM_ENDPOINT to your endpoint URL; until then requests open the visitor's email app instead.
+const FORM_ENDPOINT = "";
+const CONTACT_EMAIL = "hello@meridian.example";
+$("#tourForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const form = e.target, data = Object.fromEntries(new FormData(form));
+  if (data.website) { form.reset(); closeModal(); return; } // honeypot: bots fill the hidden field
+  const btn = form.querySelector("button[type=submit]");
+  if (!FORM_ENDPOINT) {
+    const body = `Name: ${data.name}
+Email: ${data.email}
+Residence: ${data.listing}`;
+    location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Viewing request: " + data.listing)}&body=${encodeURIComponent(body)}`;
+    return;
+  }
+  btn.disabled = true; const label = btn.textContent; btn.textContent = "Sending…";
+  try {
+    const r = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ name: data.name, email: data.email, residence: data.listing, _subject: "Viewing request: " + data.listing }) });
+    if (!r.ok) throw new Error(r.status);
+    form.reset(); closeModal(); toast("Thank you. An advisor will be in touch within one business day.");
+  } catch { toast(`We couldn't send that. Please email ${CONTACT_EMAIL} instead.`); }
+  finally { btn.disabled = false; btn.textContent = label; }
+});
 
 let tt;
 function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 3200); }
@@ -279,7 +301,7 @@ const slides = [
   { kind: "video", src: VID(27543), poster: POSTER(27543), title: "Glasshouse No. 9", meta: "Kiawah Island, SC", text: "Steps from the dunes, open to the tide." },
   { kind: "image", img: "photo-1600596542815-ffad4c1539a9", title: "Villa Serena", meta: "Lake Como, Italy", text: "Terraced gardens and a century of quiet." },
   { kind: "video", src: VID(30357), poster: POSTER(30357), title: "Campoamor Residence", meta: "Costa Blanca, Spain · Aerial", text: "The coastline, the golf course, and the short walk between them." },
-  { kind: "image", img: "photo-1758957701419-2c6e266f7988", title: "Interior Study", meta: "Concept interior", text: "Raw concrete, live-edge oak, and soft north light." },
+  { kind: "image", img: "photo-1758957701419-2c6e266f7988", title: "Interior Study", meta: "Interior", text: "Raw concrete, live-edge oak, and soft north light." },
   { kind: "video", src: VID(8603), poster: POSTER(8603), title: "Villa Serena, from above", meta: "Lake Como, Italy · Aerial", text: "The orchards and terraces that surround the house." },
   { kind: "video", src: VID(48394), poster: POSTER(48394), title: "Above the Avenues", meta: "Neighborhood · Aerial", text: "Tree-lined streets, quiet by design." },
 ];
@@ -396,16 +418,16 @@ go(0, 1);
 
 // Mosaic + lightbox
 const tiles = [
-  { kind: "image", img: "photo-1564078516393-cf04bd966897", title: "Sunset Lounge", meta: "Concept interior", cls: "h2" },
+  { kind: "image", img: "photo-1564078516393-cf04bd966897", title: "Sunset Lounge", meta: "Interior", cls: "h2" },
   { kind: "image", img: "photo-1512917774080-9991f1c4c750", title: "Campoamor Residence", meta: "Costa Blanca, Spain" },
-  { kind: "image", img: "photo-1705326701287-346fc37a2c86", title: "The White Salon", meta: "Concept interior" },
+  { kind: "image", img: "photo-1705326701287-346fc37a2c86", title: "The White Salon", meta: "Interior" },
   { kind: "video", src: VID(26757), poster: POSTER(26757), title: "Azure Sky Penthouse", meta: "Detail film · Miami Beach", cls: "w2" },
   { kind: "video", src: VID(48394), poster: POSTER(48394), title: "Above the Avenues", meta: "Neighborhood film", cls: "w2 h2" },
-  { kind: "image", img: "photo-1704040686428-7534b262d0d8", title: "Garden Room", meta: "Concept interior" },
+  { kind: "image", img: "photo-1704040686428-7534b262d0d8", title: "Garden Room", meta: "Interior" },
   { kind: "image", img: "photo-1748063578185-3d68121b11ff", title: "Glasshouse No. 9", meta: "Kiawah Island, SC" },
   { kind: "video", src: VID(24945), poster: POSTER(24945), title: "Edge of Town", meta: "Neighborhood film", cls: "w2" },
   { kind: "image", img: "photo-1580587771525-78b9dba3b914", title: "Monolith House", meta: "Austin, Texas · Sold" },
-  { kind: "image", img: "photo-1704040686413-2c607dbd2f06", title: "Media Lounge", meta: "Concept interior" },
+  { kind: "image", img: "photo-1704040686413-2c607dbd2f06", title: "Media Lounge", meta: "Interior" },
 ];
 $("#mosaic").innerHTML = tiles.map((t, i) => `
   <figure class="tile reveal ${t.cls || ""}" style="--d:${i % 4}" data-i="${i}" tabindex="0" role="button" aria-label="Open ${t.title}${t.kind === "video" ? " film" : ""}">

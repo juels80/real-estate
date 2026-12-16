@@ -1,13 +1,13 @@
 # Meridian Estates
 
-A concept website for a fictional luxury real estate brand, designed and built by [Xstudio](https://www.xperiencestudio.org) as a portfolio piece. It shows how a listings site can feel editorial and cinematic while staying fast, accessible and honest about what it is.
+A luxury real estate website, designed and built by [Xstudio](https://www.xperiencestudio.org). It shows how a listings site can feel editorial and cinematic while staying fast, accessible and honest about what it is.
 
-Meridian Estates is not a real company. Every listing, price and figure on the site is made up.
+Meridian Estates is a fictional brand, so every listing, price and figure on the site is illustrative, and the footer says so.
 
 ## What's on the page
 
 - **Hero:** a short looping film of a coastal home on desktop. Phones get a still photo instead and never download the video.
-- **Listings:** eight sample residences you can filter by type, location, budget and bedrooms, and sort by price, bedrooms or size. Hearts save homes to a shortlist that is remembered in your browser. The address bar mirrors your filters and open listing, so any view can be shared by link. Homes can be marked "Under offer" or "Sold", and sold homes are hidden unless you tick *Include sold*. Hovering a card that has film plays a preview, and each listing opens in a detail view with a viewing request form. The form is a demo and sends nothing.
+- **Listings:** eight sample residences you can filter by type, location, budget and bedrooms, and sort by price, bedrooms or size. Hearts save homes to a shortlist that is remembered in your browser. The address bar mirrors your filters and open listing, so any view can be shared by link. Homes can be marked "Under offer" or "Sold", and sold homes are hidden unless you tick *Include sold*. Hovering a card that has film plays a preview, and each listing opens in a detail view with a viewing request form. The form posts to the form service set in `FORM_ENDPOINT` in `js/main.js`; until that is set it opens the visitor's email app with the request filled in.
 - **Gallery:** a slideshow of film and photos with wipe transitions, plus a photo and film grid that opens into a fullscreen viewer.
 - **Scroll film:** a section where a framed video opens out to full screen as you scroll, followed by three short captions.
 - **Mortgage calculator:** an estimate of principal and interest, with a clear disclaimer that it is not a loan offer.
