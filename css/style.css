@@ -290,12 +290,12 @@ input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 
 footer { padding: 70px 0 40px; border-top: 1px solid var(--line); }
 .foot { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; }
 .foot p, .foot a { color: var(--muted); font-size: 14px; }
-.foot h4 { font-size: 11px; letter-spacing: .24em; text-transform: uppercase; font-weight: 500; margin-bottom: 18px; }
+.foot h3 { font-family: var(--sans); line-height: 1.6; font-size: 11px; letter-spacing: .24em; text-transform: uppercase; font-weight: 500; margin-bottom: 18px; }
 .foot ul { list-style: none; display: grid; gap: 10px; }
 .foot a:hover { color: var(--gold-2); }
 .legal { margin-top: 48px; display: grid; gap: 8px; max-width: 90ch; font-size: 12px; line-height: 1.6; color: var(--muted); }
 .credit { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); letter-spacing: .06em; flex-wrap: wrap; gap: 10px; }
-.credit a { color: var(--gold); }
+.credit a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
 
 /* Modal */
 .modal { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 24px; background: rgba(8,8,7,.82); backdrop-filter: blur(8px); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .4s var(--ease), visibility 0s .4s; }
